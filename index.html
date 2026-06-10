@@ -1,0 +1,174 @@
+<!-- HTML -->
+<div class="stars"></div>
+<div class="moon"></div>
+<div class="city"></div>
+<div id="hearts"></div>
+
+<div class="card">
+  <h1>Para Katherine 💗</h1>
+
+  <div class="message" id="message"></div>
+
+  <div class="signature">
+    Te quiero mucho 💗<br>
+    — Marlon
+  </div>
+</div>
+/* CSS */
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(to bottom,#09031f,#210840,#3a0a66);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Poppins,sans-serif;
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px, transparent 1px);
+background-size:40px 40px;
+animation:blink 3s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:.4;}
+to{opacity:1;}
+}
+
+.moon{
+position:absolute;
+top:80px;
+right:100px;
+width:90px;
+height:90px;
+border-radius:50%;
+background:#ffd6ff;
+box-shadow:0 0 50px #ff8be7;
+}
+
+.city{
+position:absolute;
+bottom:0;
+width:100%;
+height:180px;
+background:
+linear-gradient(transparent,rgba(0,0,0,.4)),
+url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1200&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+opacity:.35;
+}
+
+.card{
+width:90%;
+max-width:750px;
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.2);
+box-shadow:0 0 35px #ff4db8;
+text-align:center;
+color:white;
+z-index:10;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+color:#ff9be4;
+margin-bottom:25px;
+text-shadow:0 0 20px #ff4db8;
+}
+
+.message{
+font-size:1.2rem;
+line-height:2;
+min-height:220px;
+white-space:pre-wrap;
+}
+
+.signature{
+margin-top:20px;
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+color:#ff9be4;
+}
+
+.heart{
+position:absolute;
+top:-50px;
+font-size:25px;
+color:#ff70c7;
+animation:fall linear infinite;
+text-shadow:0 0 20px #ff70c7;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+// JAVASCRIPT
+
+const text = `
+
+Katherine,
+
+Hola mi niña hermosa, quiero que sepas que eres lo mejor que puede estar pasando en este momento y que eres mi rayito de luz, mi vela en la oscuridad y que en tan poco tiempo te has vuelto en lo más significativo en mi vida y créeme que eres la casualidad más linda que me ha pasado, te quiero mi niña preciosa 💗
+`;
+
+let i = 0;
+const speed = 45;
+
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+
+typeWriter();
+
+// lluvia de corazones
+
+const heartsContainer = document.getElementById("hearts");
+
+setInterval(() => {
+
+const heart = document.createElement("div");
+
+heart.className = "heart";
+heart.innerHTML = "💗";
+
+heart.style.left = Math.random()*100+"%";
+heart.style.fontSize = (Math.random()*20+15)+"px";
+heart.style.animationDuration = (Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+},250);
